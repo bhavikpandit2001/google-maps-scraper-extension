@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maps Place Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <span class="header-title">Maps Extractor</span>
+        <span class="header-sub">Google Maps → CSV</span>
+      </div>
+      <div id="statusBadge" class="status-badge idle">Idle</div>
+    </header>
+
+    <!-- ── Status Alert ── -->
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- ── Stats Row ── -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Extracted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statNew">0</span>
+        <span class="stat-label">This Session</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statDupes">0</span>
+        <span class="stat-label">Duplicates</span>
+      </div>
+    </div>
+
+    <!-- ── Progress ── -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span id="progressLabel">Ready to scrape</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- ── Config ── -->
+    <div class="config-row">
+      <label class="config-label">Max results</label>
+      <div class="select-wrap">
+        <select id="maxLimit">
+          <option value="100">100</option>
+          <option value="500" selected>500</option>
+          <option value="1000">1000</option>
+          <option value="9999">Unlimited</option>
+        </select>
+        <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <label class="config-label ml">Detail mode</label>
+      <label class="toggle-wrap">
+        <input type="checkbox" id="detailMode" checked />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- ── Controls ── -->
+    <div class="controls">
+      <button id="btnStart" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+        Start Scrape
+      </button>
+      <button id="btnStop" class="btn btn-danger" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        Stop
+      </button>
+      <button id="btnExport" class="btn btn-success" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export CSV
+      </button>
+    </div>
+
+    <!-- ── Secondary actions ── -->
+    <div class="secondary-actions">
+      <button id="btnClear" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear data
+      </button>
+      <button id="btnCopyJson" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy JSON
+      </button>
+    </div>
+
+    <!-- ── Log Console ── -->
+    <div class="log-section">
+      <div class="log-header">
+        <span>Activity Log</span>
+        <button id="btnClearLog" class="log-clear">Clear</button>
+      </div>
+      <div id="logConsole" class="log-console">
+        <div class="log-entry log-info">Extension loaded. Navigate to Google Maps and search for places.</div>
+      </div>
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <span>v1.0.0 · Google Maps Place Extractor</span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
